@@ -165,7 +165,7 @@ macOS (darwin). Software under test: `vivoblueos/kernel` via my fork `Nick-Aurel
 
 **Analysis**
 
-The symptom is absence of badge markup in root `README.md`, not a broken coverage generator. Repro controls show `README.md` is present (`rg -c 'BlueOS'` hits) while badge searches return no matches. Coverage scripts (`build/scripts/gen_coverage_report.py`, `merge_coverage_reports.py`) and `coverage` build support exist, but nothing in `.github/workflows/` publishes a live percentage to Codecov/Coveralls/shields. Cause of the issue as filed: the README never gained a coverage badge line.
+The symptom is absence of badge markup in root `README.md`, not a broken coverage generator. Repro controls show `README.md` is present (`rg -c 'BlueOS'` hits) while badge searches return no matches. Coverage scripts and `coverage` build support exist, but nothing in `.github/workflows/` publishes a live percentage to Codecov/Coveralls/shields. Cause of the issue as filed: the README never gained a coverage badge line. The file to change is `README.md`; it has no function, only markdown. The coverage functions the badge points at, and that this plan leaves untouched, are `generate_coverage_report` and `main` in `build/scripts/gen_coverage_report.py`, and `merge_coverage_report` and `main` in `build/scripts/merge_coverage_reports.py`.
 
 **Proposed Solution**
 
@@ -174,7 +174,7 @@ Add a shields.io coverage badge under `# BlueOS Kernel` in `README.md` that does
 **Implementation Plan**
 
 1. Branch `fix/126-readme-coverage-badge` from up-to-date `main`.
-2. Edit `README.md`: insert a shields.io badge (static/custom label, no fake %) linking to the in-repo grcov script.
+2. Edit `README.md` only: insert a shields.io badge (static/custom label, no fake %) linking to `build/scripts/gen_coverage_report.py`. Do not edit `generate_coverage_report`, `merge_coverage_report`, or either script's `main`.
 3. Re-run reproduction steps on the branch: positive control still hits; badge search must find `coverage`/`shields` (no `NO_COVERAGE_IN_README`).
 4. Run ship-manifest local checks; record before/after in `test_evidence.md`.
 5. Open PR against `vivoblueos/kernel` with `Fixes #126`, evidence, and AI disclosure.
