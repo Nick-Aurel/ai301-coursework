@@ -2,9 +2,9 @@
 
 ## Overview
 
-I worked on [Issue 126](https://github.com/vivoblueos/kernel/issues/126) in the BlueOS kernel repository. The issue asks for a code coverage badge on the `README.md` and points to a marketplace coverage-badge Action. I opened [PR 619](https://github.com/vivoblueos/kernel/pull/619), "Add local grcov coverage badge to README," on 2026-11-30. The PR adds a static badge labeled coverage / grcov local that links to the project's coverage script.
+This is my first open source contribution. I worked on [Issue 126](https://github.com/vivoblueos/kernel/issues/126) in the BlueOS kernel repository. The issue asks for a code coverage badge on the `README.md` and points to a marketplace coverage-badge Action. I opened [PR 619](https://github.com/vivoblueos/kernel/pull/619), "Add local grcov coverage badge to README," on 2026-11-30. The PR adds a static badge labeled coverage / grcov local that links to the project's coverage script.
 
-As of this write-up, the PR is open and mergeable, the `license/cla` check passes, and review is still required. No human has reviewed it. I did not invent a coverage number or add a CI job.
+The part of the tool I wrote is the playbook rule that bots are not reviewers. I posted no reply to the license bot. As of this write-up, the PR is open and mergeable, the `license/cla` check passes, and review is still required. No human has reviewed it. I did not invent a coverage number or add a CI job.
 
 ## What happened
 

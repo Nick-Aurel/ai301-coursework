@@ -1,6 +1,6 @@
-I opened a pull request on the BlueOS kernel that adds a code coverage badge to its README, the page visitors see first. The badge is a static label that links to the project's own coverage script, not a live percentage.
+I made my first open source contribution, to BlueOS, a public project that builds an operating system. I added a small label on the page visitors see first, pointing to the project's own tool for measuring how much of its code is tested, without showing a made-up score.
 
-The project had asked for a coverage badge, and the suggested tool needed a published coverage number. The project's automated builds don't publish one, so I didn't invent a figure or add new build steps. I made a smaller change: three lines in one file, with a badge that points readers to the script that generates coverage reports locally.
+That label is a coverage badge. The project had asked for one, and the suggested tool needed a published coverage number. The project's automated builds don't publish one, so I didn't invent a figure or add new build steps. I opened the change as a pull request: three lines in one file, pointing readers to the script that generates those reports locally.
 
 An automated bot also commented on my pull request about a contributor license agreement. I treated it as a system notice, not a reviewer, and signed the agreement. The bot now confirms everyone has signed.
 
