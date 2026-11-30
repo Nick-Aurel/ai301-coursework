@@ -11,7 +11,7 @@ files and no evidence uploads are part of Assignment 5.
 **Student:** Nick-Aurel Mugirashaka
 **GitHub Username:** Nick-Aurel
 **Issue:** https://github.com/vivoblueos/kernel/issues/126
-**Pull Request:** [GitHub PR link, once opened]
+**Pull Request:** https://github.com/vivoblueos/kernel/pull/619
 
 One repository, built across units 5 to 8, telling the whole story of your real
 contribution. Fill it as you work, not at the end — the sections below ask for evidence that
@@ -62,10 +62,9 @@ I overlaid Unit 5's issue-scout onto my Unit 1 skill, wrote a fit-driven search-
 
 I installed the voice-guard (canonical guide at `~/.claude/voice-guard/voice-guide.md`, Upstream rules for claims/questions/pings, PreToolUse hook). The wiring test correctly STOPPED `gh issue comment --help` with "no body the guard can read." I replaced `newcomer_scope` with `scope-feasible` and re-graded #126 (accept, straightforward) and ITK#454 (still reject on `unclaimed`). `vivoblueos/kernel` has no `CONTRIBUTING.md`; I documented that and continued rather than waiting on an inactive course Slack. I wrote `CLAUDE.local.md` on my local kernel clone (excluded via `.git/info/exclude`) covering the README badge surface, missing CONTRIBUTING rules, and the coverage-script vs badge-scope boundary.
 
-**Unit 7: [one line on the tool work]**
+**Unit 7: Installed ship-gate, filled a README-only manifest, opened PR #619**
 
-[2-4 sentences: the ship-gate and your gate manifest. What it produced
-on your real branch, what fought you, what changed because of it.]
+I installed the ship-gate from `ai301-unit7-starter` onto the kernel clone and wrote `ship-manifest.md` with three local README checks (rg control, shields badge search, `git diff --check`), excluding container CI and board coverage builds. The first gate run STOPPED because a `|` inside an `rg` pattern broke the markdown table parser; I rewrote the commands without pipes and got **PASS** plus pr-precheck **accept**. Claude `-p` could not approve `gh pr create` in this session, so after the 30-minute PASS I opened the PR with `gh` against `vivoblueos/kernel`.
 
 **Unit 8: [one line on the tool work]**
 
@@ -95,26 +94,26 @@ The scout held up on claim-detection (ITK) and on scope after the Unit 6 patch (
 
 **Problem Description**
 
-[In your own words, what is broken or missing?]
+The root `README.md` for `vivoblueos/kernel` does not show a code coverage badge. Issue #126 asks for one and points at the marketplace coverage-badge action as a reference. Visitors cannot see at a glance that the project has coverage tooling.
 
 **Expected Behavior**
 
-[What should happen?]
+`README.md` should display a coverage badge near the top of the page so coverage support is visible without digging into build scripts or board configs.
 
 **Current Behavior**
 
-[What actually happens?]
+`rg` finds no `coverage`, `badge`, `codecov`, `coveralls`, or `shields` wording in `README.md`. Workflows are only `ci.yml` and `notify-subrepos.yml` — no published public coverage percentage. In-tree grcov helpers exist under `build/scripts/`, but that does not put a badge on the README.
 
 **Affected Components**
 
-[Which parts of the codebase are involved?]
+Root `README.md` (the file named in the issue). Related but not required for the badge surface: `build/scripts/gen_coverage_report.py`, `build/scripts/merge_coverage_reports.py`, board `coverage` defconfigs, and `.github/workflows/ci.yml`.
 
 **Toolkit**
 
-- Tool:
-- What it produced:
-- Difficulties:
-- What changed:
+- Tool: Unit 6 reproduction + local README/CI inspection (rg, workflow listing), carried into Unit 7 Understanding from the accepted repro package
+- What it produced: confirmed missing badge on `README.md`; confirmed no Codecov/Coveralls URL; named the README as the only required edit surface
+- Difficulties: issue links a marketplace CI action, but this repo has no published coverage % yet — easy to over-scope into full CI
+- What changed: framed the problem as a missing README badge surface, with CI/Codecov explicitly out of scope unless maintainers ask
 
 ---
 
@@ -167,93 +166,83 @@ macOS (darwin). Software under test: `vivoblueos/kernel` via my fork `Nick-Aurel
 
 **Analysis**
 
-[Your analysis of the root cause: what is causing the issue, traced
-to the files and functions involved.]
+The symptom is absence of badge markup in root `README.md`, not a broken coverage generator. Repro controls show `README.md` is present (`rg -c 'BlueOS'` hits) while badge searches return no matches. Coverage scripts (`build/scripts/gen_coverage_report.py`, `merge_coverage_reports.py`) and `coverage` build support exist, but nothing in `.github/workflows/` publishes a live percentage to Codecov/Coveralls/shields. Cause of the issue as filed: the README never gained a coverage badge line.
 
 **Proposed Solution**
 
-[High-level description of your fix approach, and what you are
-deliberately NOT changing.]
+Add a shields.io coverage badge under `# BlueOS Kernel` in `README.md` that does not invent a fake percentage — label it as local/grcov coverage and link it to `build/scripts/gen_coverage_report.py` so readers can find the real tooling. Deliberately not changing: `README_zh.md`, CI workflows, Codecov secrets, marketplace coverage-badge Action setup, or board coverage builds.
 
 **Implementation Plan**
 
-1. [Modify file X to do Y]
-2. [Add or change Z]
-3. [Update tests]
-
-[Record deviations here as they happen: what changed mid-build and
-why. A recorded deviation is honest work; silent drift is not.]
+1. Branch `fix/126-readme-coverage-badge` from up-to-date `main`.
+2. Edit `README.md`: insert a shields.io badge (static/custom label, no fake %) linking to the in-repo grcov script.
+3. Re-run reproduction steps on the branch: positive control still hits; badge search must find `coverage`/`shields` (no `NO_COVERAGE_IN_README`).
+4. Run ship-manifest local checks; record before/after in `test_evidence.md`.
+5. Open PR against `vivoblueos/kernel` with `Fixes #126`, evidence, and AI disclosure.
 
 **Toolkit**
 
-- Tool:
-- What it produced:
-- Difficulties:
-- What changed:
+- Tool: plan-check — graded `plan.md` + `plan-comment.md` against issue #126 and Unit 6 repro evidence (comment stays off GitHub per wild scope); thread evidence supplied via local `plan-check-thread.md` snapshot when live `gh` was blocked inside Claude
+- What it produced: **accept** (all six required checks pass, plus `unknowns_honest`)
+- Difficulties: first run **reject** solely on `thread_followed` unclear because Claude could not call `gh`/WebFetch; marketplace Action link vs README-only scope needed an explicit narrower-alternative note
+- What changed: added `plan-check-thread.md` (claim-only thread, association NONE) and a Thread section in `plan.md`, then re-ran to **accept**
 
 ---
 
 ## Testing Strategy
 
-[What observable checks prove the fix: your reproduction steps re-run
-against the built change (before and after), and the repo's own test
-suite or checks with the outcome shown. "Tests pass" with nothing
-observable named is not a strategy.]
+Observable proof for #126 is the same README searches as the reproduction, plus ship-manifest hygiene:
+
+1. **Before (main):** `rg -c 'BlueOS' README.md` → 8; badge search → `NO_COVERAGE_IN_README`.
+2. **After (`fix/126-readme-coverage-badge` @ `5294045`):** `rg -c 'BlueOS' README.md` → 8; `rg -in 'coverage|badge|shields' README.md` hits the new shields.io line; `git diff --check` clean; `git diff main...HEAD --stat` shows only `README.md` (+3 lines).
+3. **Repo CI:** full `.github/workflows/ci.yml` jobs require the project container — excluded in `ship-manifest.md` for this docs-only PR; Actions will still run on the opened PR.
+
+Full before/after paste lives in local `test_evidence.md` on the clone (excluded from commits).
 
 **Toolkit**
 
-- Tool:
-- What it produced:
-- Difficulties:
-- What changed:
+- Tool: ship-manifest local checks (rg + `git diff --check`) and the Unit 6 reproduction commands re-run on the fix branch
+- What it produced: before/after evidence in `test_evidence.md`; all three must-pass rows green on the branch
+- Difficulties: no project unit test exists for markdown badges; full CI cannot run locally without the vivoblueos container
+- What changed: recorded CI/board coverage as excluded checks with dated reasons instead of pretending they ran locally
 
 ---
 
 ## Implementation Notes
 
-[A running log, added to as you work. Date each entry. What you
-built, decisions you made when you made them, wrong turns included.]
+**2026-11-29** — Installed ship-gate from `ai301-unit7-starter` onto the kernel clone; filled `ship-manifest.md` with three local README checks and excluded container CI + board coverage builds.
 
-**[Date]**
+**2026-11-29** — Wrote `plan.md` / `plan-comment.md`. First plan-check reject was only `thread_followed` unclear (Claude could not fetch GitHub). Added `plan-check-thread.md` snapshot; second run **accept**.
 
-[Entry]
-
-**[Date]**
-
-[Entry]
+**2026-11-29** — Branched `fix/126-readme-coverage-badge`. Added shields.io `coverage-grcov local` badge under `# BlueOS Kernel` linking to `./build/scripts/gen_coverage_report.py`. Commit `5294045`. Deliberately skipped `README_zh.md` and any CI Action.
 
 **Toolkit**
 
-- Tool:
-- What it produced:
-- Difficulties:
-- What changed:
+- Tool: ship-gate install + plan-check + local git/README edits (no Claude for the README line itself)
+- What it produced: accepted plan, one-commit README-only branch, `test_evidence.md`
+- Difficulties: plan-check needed a local thread snapshot; deciding against inventing a fake coverage percentage
+- What changed: static/local grcov badge instead of marketplace Action CI; documented that choice in plan and PR draft
 
 ---
 
 ## Pull Request
 
-**PR Link:** [GitHub PR URL when opened]
+**PR Link:** https://github.com/vivoblueos/kernel/pull/619
 
-**PR Description:** [what the PR says; much of the content above
-adapts into it]
+**PR Description:** Adds a shields.io `coverage / grcov local` badge under `# BlueOS Kernel` in `README.md`, linking to `build/scripts/gen_coverage_report.py`. Explains why there is no live percentage (no public coverage URL in CI), includes before/after `rg` output, local check results, `Fixes #126`, and AI disclosure. Diff is README-only (+3 lines).
 
 **Maintainer Feedback:**
 
-- [Date]: [feedback received, or "none yet"; silence is a normal
-  state and costs you nothing]
-- [Date]: [how you addressed it]
+- 2026-11-29: none yet
 
-**Status:** [Awaiting review / Iterating / Merged / Closed. The
-status is a fact you record, never a grade: the PR is graded as
-opened.]
+**Status:** Awaiting review
 
 **Toolkit**
 
-- Tool:
-- What it produced:
-- Difficulties:
-- What changed:
+- Tool: ship-gate (`check_gate.py --branch`) then `gh pr create` against `vivoblueos/kernel` after `gh repo set-default`
+- What it produced: **ship-gate: PASS** and pr-precheck **accept** on `fix/126-readme-coverage-badge`; PR https://github.com/vivoblueos/kernel/pull/619
+- Difficulties: manifest `|` broke the badge `rg` command; Claude print-mode could not approve the Bash `gh pr create` (opened with `gh` after a fresh PASS); voice notes flagged course-speak ("ship-manifest") which I removed from `pr_draft.md` before the final gate run
+- What changed: escaped/simplified manifest commands; polished PR body for voice-guard; set default remote to upstream so the PR lands on `vivoblueos/kernel` not the fork
 
 ---
 
