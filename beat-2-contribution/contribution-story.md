@@ -66,10 +66,9 @@ I installed the voice-guard (canonical guide at `~/.claude/voice-guard/voice-gui
 
 I installed the ship-gate from `ai301-unit7-starter` onto the kernel clone and wrote `ship-manifest.md` with three local README checks (rg control, shields badge search, `git diff --check`), excluding container CI and board coverage builds. The first gate run STOPPED because a `|` inside an `rg` pattern broke the markdown table parser; I rewrote the commands without pipes and got **PASS** plus pr-precheck **accept**. Claude `-p` could not approve `gh pr create` in this session, so after the 30-minute PASS I opened the PR with `gh` against `vivoblueos/kernel`.
 
-**Unit 8: [one line on the tool work]**
+**Unit 8: Installed the PR monitor, wrote a 9-day nudge playbook, and did not post**
 
-[2-4 sentences: the PR-monitor and your playbook. What it read, what it
-drafted, what you did with the draft.]
+I installed the PR monitor from `ai301-unit8-starter` into `~/.claude/pr-monitor` and wrote `playbook.md`. The repo has no `CONTRIBUTING.md`, so the wait came from five recent merged outside pull requests (#588, #587, #584, #582, #578): first human review in 0.01, 0.01, 1.16, 1.24, and 6.03 days, and I set the nudge at 9 quiet days. On 2026-11-30, `monitor.py` on `fix/126-readme-coverage-badge` read PR #619 (`REVIEW_REQUIRED`, CLA check pending, one CLAassistant comment) and drafted "No reply to post," because the playbook says bots are not reviewers. I left `drafted-move.md` on disk. The run first labeled that bot comment `FEEDBACK-IN`; the playbook rule is what kept a reply off the thread.
 
 ---
 
@@ -216,6 +215,8 @@ Full before/after paste lives in local `test_evidence.md` on the clone (excluded
 
 **2026-11-29** — Branched `fix/126-readme-coverage-badge`. Added shields.io `coverage-grcov local` badge under `# BlueOS Kernel` linking to `./build/scripts/gen_coverage_report.py`. Commit `5294045`. Deliberately skipped `README_zh.md` and any CI Action.
 
+**2026-11-30** — Ran the PR monitor on #619. It drafted no reply. The README diff is unchanged.
+
 **Toolkit**
 
 - Tool: ship-gate install + plan-check + local git/README edits (no Claude for the README line itself)
@@ -233,7 +234,7 @@ Full before/after paste lives in local `test_evidence.md` on the clone (excluded
 
 **Maintainer Feedback:**
 
-- 2026-11-29: none yet
+- 2026-11-30: CLAassistant asked me to sign the CLA before the PR can be accepted (https://github.com/vivoblueos/kernel/pull/619#issuecomment-7269220744). I signed it, and `license/cla` is SUCCESS. No human review, and I did not comment on the thread.
 
 **Status:** Awaiting review
 
@@ -250,25 +251,22 @@ Full before/after paste lives in local `test_evidence.md` on the clone (excluded
 
 **Technical Skills Gained**
 
-[What you learned technically, named concretely.]
+I learned how to check a docs-only issue in a Rust kernel repo without a Rust toolchain: `rg` on `README.md`, a workflow listing, and the in-tree grcov scripts under `build/scripts/`. I learned to put a shields.io static badge (`coverage / grcov local`) on the README when CI publishes no coverage percentage, and to open the pull request against `vivoblueos/kernel` with `gh repo set-default` so it does not land on my fork. I also learned to set a nudge wait from five recent merged pull requests when the repo has no `CONTRIBUTING.md`.
 
 **Challenges Overcome**
 
-[What was hard and how you solved it; point at the real events, the
-Toolkit blocks above are full of them.]
+The first issue-scout scan died on a Claude Code spend limit, so I ranked candidates with `gh` until credits came back. The repo has no `CONTRIBUTING.md`, and the course Slack for that case was inactive, so I wrote the gap into `CLAUDE.local.md` and continued. Plan-check rejected the first plan because Claude could not call `gh`; a local `plan-check-thread.md` snapshot made the second run accept. A `|` inside an `rg` pattern broke the ship-manifest table, and dropping the pipe produced a PASS. Claude print-mode would not approve `gh pr create`, so I opened PR #619 with `gh` after a fresh PASS. On 2026-11-30 the monitor called the CLA bot comment feedback; the playbook said not to reply, and I posted nothing.
 
 **What I'd Do Differently Next Time**
 
-[Reflection on your process.]
+I would read five merged pull requests and look for `CONTRIBUTING.md` before claiming, and I would sign the CLA before opening the pull request so the first comment is not a bot. I would also ask in the claim whether a local shield is acceptable, instead of discovering after the PR that the issue's marketplace Action needs a coverage percentage this repo does not publish.
 
 ---
 
 ## Resources Used
 
-[What actually helped, not a reading list. List things this story
-already shows you using: the doc you followed to set the environment
-up, the thread that explained the bug, the person who answered you.
-One real entry beats ten plausible ones.]
-
-- [Link to documentation that helped]
-- [Discussion, issue, or post that helped]
+- Issue that named the missing badge: https://github.com/vivoblueos/kernel/issues/126
+- In-repo coverage script the badge links to: `build/scripts/gen_coverage_report.py` (https://github.com/vivoblueos/kernel/blob/main/build/scripts/gen_coverage_report.py)
+- Shields badge used in the README: https://img.shields.io/badge/coverage-grcov%20local-lightgrey
+- Marketplace coverage-badge Action the issue pointed at, which I did not set up because there is no public coverage URL: https://github.com/marketplace/actions/coverage-badge
+- CLA request on the PR: https://github.com/vivoblueos/kernel/pull/619#issuecomment-7269220744
