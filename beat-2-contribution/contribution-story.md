@@ -1,4 +1,4 @@
-# Contribution: [Issue Title]
+# Contribution: Add code coverage badge in README.md
 
 Path: `beat-2-contribution/contribution-story.md`
 
@@ -8,10 +8,9 @@ format criteria grade exactly that. Your course repo link is the whole submissio
 files and no evidence uploads are part of Assignment 5.
 
 **Contribution Number:** [1]
-**Student:** [Student name]
-**GitHub Username:** [your GitHub username, exactly as it appears on your profile - no @, no
-profile URL. Your comments upstream are identified by this name.]
-**Issue:** [GitHub issue link]
+**Student:** Nick-Aurel Mugirashaka
+**GitHub Username:** Nick-Aurel
+**Issue:** https://github.com/vivoblueos/kernel/issues/126
 **Pull Request:** [GitHub PR link, once opened]
 
 One repository, built across units 5 to 8, telling the whole story of your real
@@ -55,10 +54,9 @@ happened; these entries are the toolkit's own timeline.
 All four entries are graded. Keep every heading below, and fill each
 one in the week it belongs to.
 
-**Unit 5: [one line on the tool work]**
+**Unit 5: Built issue-scout, ran a wild scan, and graded site picks**
 
-[2-4 sentences: what you built (the scout, your strategy), what broke
-or fell short, what changed because of it.]
+I overlaid Unit 5's issue-scout onto my Unit 1 skill, wrote a fit-driven search-strategy.md (Python + good first issue for docs, bugs, and frontend), and saved friction in scan-notes.md. The first scan hit a Claude Code spend limit, so I dry-ran search/rank with gh; after credits returned I ran a live scan (4 accept / 1 reject) and graded my Issue Selection claims. The scan's fewest-comments ranking flooded the top 5 with hours-old issues, and the rubric accepted a docs issue that likely needs a GPU, so I patched the strategy to drop results newer than 24 hours and to treat 0 and 1–5 comments as one band.
 
 **Unit 6: [one line on the tool work]**
 
@@ -80,24 +78,16 @@ drafted, what you did with the draft.]
 
 ## Why I Chose This Issue
 
-[1-2 paragraphs in your own words: how you searched, what your scan
-surfaced, what your scout's verdict said, why this issue fits your
-profile, and what you hope to learn. If your scout's verdict on it
-was reject and you chose it anyway, say so here and say why; choosing
-against your own tool silently is what loses points. Close with an
-honest read of the tool itself: where the scout fell short on a real
-wild search and what you changed or would change, or what convinced
-you it held up. **Record the link to your claim comment in this section too.**
-Not claimed yet? Write `claim pending` and today's date where the link goes,
-and add the link the moment your claim lands.]
+I filtered the AI301 Issue Selection site for Python + good first issue / documentation, claimed two candidates, and graded them with issue-scout. The scout **accepted** vivoblueos/kernel#126 (Add code coverage badge in README.md): unclaimed, labeled good first issue / help wanted, and scoped as one README/CI badge change. It **rejected** my other site claim (ITK#454) on `unclaimed` because another contributor had already said they would work on it. The live wild scan separately ranked better Python-primary fits (for example rootsiemen/loophole#217), but Assignment 5 wants the real issue from the course site unless an instructor okays a scan find, so I am holding #126. I hope to learn how to land a small docs/CI change in an unfamiliar repo without letting it expand into a full coverage-pipeline project. Claim comment on GitHub: claim pending 2026-11-29.
+
+The scout held up on claim-detection (ITK) and newcomer scope (it rejected a Roller cookbook menu on the wild scan). It fell short by ranking brand-new empty threads to the top and by accepting hardware-heavy docs work the ranking stage cannot see. I changed the search strategy's ranking filters because of that; a hardware/runnability check still belongs in a later rubric patch if Unit 6 surfaces the same miss.
 
 **Toolkit**
 
-- Tool: issue-scout (your scout: your search strategy, your rubric),
-  and how you used it
-- What it produced: [the scan and its verdict on this issue, described]
-- Difficulties: [where it fell short, or "none met" if none did]
-- What changed: [what you patched or would update, or "nothing"]
+- Tool: issue-scout — site filters for candidates, then `issue-scout: grade` on the claimed URLs; also used a live `issue-scout: run a scan` to pressure-test the strategy
+- What it produced: accept on https://github.com/vivoblueos/kernel/issues/126 ; reject on ITK#454 (`unclaimed`); wild scan preferred Python docs/bug issues such as loophole#217
+- Difficulties: spend limit blocked the first scan; ranking favored hours-old 0-comment issues; #126 may grow into "add coverage CI" even though the issue reads as a badge
+- What changed: patched search-strategy.md (drop <24h updates; band 0 with 1–5 comments); logged rubric/hardware gap in scan-notes.md
 
 ---
 
